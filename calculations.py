@@ -1,14 +1,14 @@
 def return_percentage(initial_value, new_value):
     difference = abs(new_value) - abs(initial_value)
     
-    return str(round((difference / initial_value) * 100, 2))  + "%"
+    return str((difference / initial_value) * 100)  + "%"
 
 """initial_value = float(input(("Price before stock change: ")))
 new_value = float(input(("Price after stock change: ")))
 
 print(return_percentage(initial_value, new_value))"""
 
-price_list = [100, 110, 99, 108.9]
+price_list = [3, 4]
 
 def daily_percentage(price_list):
     return list_calculate("daily", price_list)
@@ -25,5 +25,12 @@ def list_calculate(calc_type, list_type):
 def cumulative_percentage(price_list):
     return list_calculate("cumulative", price_list)
 
+def average_daily_return(price_list):
+    returns = daily_percentage(price_list)
+    value = 0
+    if len(returns) > 0:
+        for price in returns:
+            value += price
+        return str(round(value / len(returns), 2)) + "%"
 
 print(cumulative_percentage(price_list))
